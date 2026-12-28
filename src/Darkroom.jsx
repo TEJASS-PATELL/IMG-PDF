@@ -2730,19 +2730,27 @@ export default function Darkroom({ isActive = true, onCountChange }) {
               }
             }}
           >
-            <div className="drop-icon">
-              <Upload size={25} strokeWidth={2} />
+            <div className="dz-stack" aria-hidden="true">
+              <span className="dz-sheet" />
+              <span className="dz-sheet" />
+              <span className="dz-sheet">
+                <Upload size={25} strokeWidth={2} />
+              </span>
             </div>
 
             <h2>Drop your photos here</h2>
-            <p>or tap anywhere in this panel to browse your device</p>
+            <p>
+              Drag photos here, click to browse, or press <kbd className="kbd">Ctrl + V</kbd> to
+              paste an image from your clipboard.
+            </p>
 
-            <div className="drop-badges">
-              <span>Batch upload</span>
-              <span>Exact KB targeting</span>
-              <span>Merge 2–6 photos</span>
-              <span>Paste from clipboard</span>
-              <span>No cloud upload</span>
+            <span className="btn btn-dark">Choose Images</span>
+
+            <div className="dz-formats" aria-hidden="true">
+              <span className="dz-format-tag">JPG</span>
+              <span className="dz-format-tag">PNG</span>
+              <span className="dz-format-tag">WebP</span>
+              <span className="dz-format-tag">GIF</span>
             </div>
           </div>
         </section>

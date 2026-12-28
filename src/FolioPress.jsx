@@ -2103,6 +2103,23 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
     notice?.type === 'error' ? AlertCircle : notice?.type === 'warning' ? AlertTriangle : Check;
   const selectedIsCropped = selectedImage ? isCroppedQuad(selectedImage.crop) : false;
   const activeFilter = selectedImage?.filter || 'original';
+  const noticeMessage = notice && (
+    <div
+      className={cx('notice', `notice--${notice.type}`)}
+      role={notice.type === 'error' ? 'alert' : 'status'}
+    >
+      <NoticeIcon size={16} className="notice-icon" />
+      <span>{notice.text}</span>
+      <button
+        type="button"
+        className="notice-close"
+        aria-label="Dismiss message"
+        onClick={() => setNotice(null)}
+      >
+        <X size={14} />
+      </button>
+    </div>
+  );
 
   /* ---------- Render ---------- */
 
@@ -2176,6 +2193,7 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
             )}
 
             {!hasImages ? (
+              <>
               <div
                 className={cx('dropzone', isDragging && 'is-over')}
                 role="button"
@@ -2221,6 +2239,8 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
                   </>
                 )}
               </div>
+              {noticeMessage && <div className="upload-notice">{noticeMessage}</div>}
+              </>
             ) : (
               <>
                 {/* Pages Panel */}
@@ -2597,8 +2617,10 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
               </>
             )}
 
-            {/* Right Settings Panel */}
-            <aside className="panel settings" aria-label="Export settings">
+            {hasImages && (
+              <>
+                {/* Right Settings Panel */}
+                <aside className="panel settings" aria-label="Export settings">
               <div className="settings-body">
                 <section className="group">
                   <div className="field">
@@ -2767,25 +2789,11 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
                   </div>
                 )}
 
-                {notice && (
-                  <div
-                    className={cx('notice', `notice--${notice.type}`)}
-                    role={notice.type === 'error' ? 'alert' : 'status'}
-                  >
-                    <NoticeIcon size={16} className="notice-icon" />
-                    <span>{notice.text}</span>
-                    <button
-                      type="button"
-                      className="notice-close"
-                      aria-label="Dismiss message"
-                      onClick={() => setNotice(null)}
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                )}
-              </div>
-            </aside>
+                  {noticeMessage}
+                </div>
+              </aside>
+              </>
+            )}
           </div>
         </div>
       </main>

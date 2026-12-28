@@ -26,22 +26,6 @@ export default function App() {
       {/* SHARED TOP NAVIGATION & TOOL SWITCHER */}
       <header className="unified-topbar">
         <div className="unified-topbar-inner">
-          <div className="unified-brand">
-            <span className="unified-brand-mark" aria-hidden="true">
-              {activeTool === "image" ? (
-                <ImageIcon size={17} strokeWidth={2.2} />
-              ) : (
-                <FileText size={17} strokeWidth={2.2} />
-              )}
-            </span>
-            <div className="unified-brand-copy">
-              <strong>
-                {activeTool === "image" ? "Darkroom" : "FolioPress"}
-              </strong>
-              <span>Local Media Suite</span>
-            </div>
-          </div>
-
           {/* MAIN TOOL TOGGLE SWITCH */}
           <nav
             className="tool-switcher"

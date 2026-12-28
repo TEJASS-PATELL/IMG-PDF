@@ -21,7 +21,6 @@ import {
   RotateCw,
   Share2,
   ShieldCheck,
-  Sparkles,
   Target,
   Trash2,
   Undo2,
@@ -1907,27 +1906,6 @@ export default function Darkroom({ isActive = true, onCountChange }) {
     pushToast("Settings reset");
   }, [activeImage, pushToast, updateActiveImage]);
 
-  const autoOptimize = () => {
-    if (!activeImage) return;
-
-    const maxDimension = 2400;
-    const crop = normalizeCrop(activeImage);
-    const largest = Math.max(crop.width, crop.height);
-    const shouldResize = largest > maxDimension;
-    const ratio = shouldResize ? maxDimension / largest : 1;
-
-    updateActiveImage({
-      format: "webp",
-      quality: 82,
-      targetSizeEnabled: false,
-      resizeEnabled: shouldResize,
-      targetWidth: Math.max(10, Math.round(crop.width * ratio)),
-      targetHeight: Math.max(10, Math.round(crop.height * ratio)),
-    });
-
-    pushToast("Auto settings applied", "good");
-  };
-
   const removeImage = (id, event) => {
     event.stopPropagation();
 
@@ -1988,7 +1966,24 @@ export default function Darkroom({ isActive = true, onCountChange }) {
       anchor.click();
       anchor.remove();
 
-      pushToast("Image saved", "good");
+      const savedBytes = obj.originalSize - obj.compressedSize;
+      const savedPct = obj.originalSize
+        ? Math.abs((savedBytes / obj.originalSize) * 100)
+        : 0;
+
+      if (savedBytes > 0) {
+        pushToast(
+          `Image saved - ${formatBytes(savedBytes)} saved (${savedPct.toFixed(0)}%)`,
+          "good"
+        );
+      } else if (savedBytes < 0) {
+        pushToast(
+          `Image saved - ${formatBytes(Math.abs(savedBytes))} larger`,
+          "warn"
+        );
+      } else {
+        pushToast("Image saved - no size change", "good");
+      }
     },
     [exportSuffix, pushToast]
   );
@@ -2163,7 +2158,32 @@ export default function Darkroom({ isActive = true, onCountChange }) {
 
       setTimeout(() => URL.revokeObjectURL(url), 5000);
 
-      pushToast("ZIP downloaded", "good");
+      const zipOriginal = images.reduce(
+        (sum, image) => sum + (image.originalSize || 0),
+        0
+      );
+      const zipCompressed = images.reduce(
+        (sum, image) =>
+          sum + (image.compressedSize || image.originalSize || 0),
+        0
+      );
+      const savedBytes = zipOriginal - zipCompressed;
+      if (savedBytes > 0) {
+        const savedPct = zipOriginal
+          ? ((savedBytes / zipOriginal) * 100).toFixed(0)
+          : "0";
+        pushToast(
+          `ZIP downloaded - ${formatBytes(savedBytes)} saved (${savedPct}%)`,
+          "good"
+        );
+      } else if (savedBytes < 0) {
+        pushToast(
+          `ZIP downloaded - ${formatBytes(Math.abs(savedBytes))} larger`,
+          "warn"
+        );
+      } else {
+        pushToast("ZIP downloaded - no size change", "good");
+      }
     } catch {
       pushToast("Could not create the ZIP file", "bad");
     } finally {
@@ -2693,7 +2713,7 @@ export default function Darkroom({ isActive = true, onCountChange }) {
       <section className="hero page-width">
         <div className="hero-copy">
           <h1>
-            Make every image lighter <span>and better.</span>
+            Make every image lighter <span>and better</span>
           </h1>
 
           <p>
@@ -2771,8 +2791,12 @@ export default function Darkroom({ isActive = true, onCountChange }) {
                   }`}
                 >
                   {totalSavings >= 0
-                    ? `${totalSavings.toFixed(0)}% saved`
-                    : `${Math.abs(totalSavings).toFixed(0)}% larger`}
+                    ? `${formatBytes(
+                        Math.abs(totalOriginal - totalCompressed)
+                      )} saved (${totalSavings.toFixed(0)}%)`
+                    : `${formatBytes(
+                        Math.abs(totalOriginal - totalCompressed)
+                      )} larger (${Math.abs(totalSavings).toFixed(0)}%)`}
                 </span>
               </div>
 
@@ -3037,22 +3061,6 @@ export default function Darkroom({ isActive = true, onCountChange }) {
                         {compressedSize ? formatBytes(compressedSize) : "—"}
                       </strong>
                     </div>
-
-                    <div className="metric-box">
-                      <span className="metric-label">
-                        <Gauge size={12} />
-                        Savings
-                      </span>
-                      <strong className={savingsPct >= 0 ? "good" : "bad"}>
-                        {compressedSize
-                          ? `${savingsPct >= 0 ? "−" : "+"}${Math.abs(
-                              savingsPct
-                            ).toFixed(0)}% (${formatBytes(
-                              Math.abs(originalSize - compressedSize)
-                            )})`
-                          : "Calculating…"}
-                      </strong>
-                    </div>
                   </div>
                 </div>
               </section>
@@ -3060,16 +3068,6 @@ export default function Darkroom({ isActive = true, onCountChange }) {
               {/* RIGHT COLUMN: TABBED INSPECTOR + STICKY EXPORT FOOTER */}
               <aside className="controls-card">
                 <div className="controls-header">
-                  <button
-                    type="button"
-                    className="auto-optimize-btn"
-                    onClick={autoOptimize}
-                    title="Apply smart WebP compression & sizing"
-                  >
-                    <Sparkles size={15} strokeWidth={2} />
-                    <span>Auto Optimize</span>
-                  </button>
-
                   <div className="history-actions">
                     <button
                       type="button"

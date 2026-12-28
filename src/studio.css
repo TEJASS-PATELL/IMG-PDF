@@ -28,8 +28,8 @@
   --ink-on-accent: #ffffff;
 
   /* 3. Single editorial accent (clear blue) */
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
+  --accent: #006aff;
+  --accent-hover: #1e53af;
   --accent-soft: #eff6ff;
   --accent-border: #bfdbfe;
   --accent-ring: rgba(29, 78, 216, 0.2);
@@ -1002,7 +1002,7 @@ body::-webkit-scrollbar,
 
 .darkroom-scope .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1066,31 +1066,11 @@ body::-webkit-scrollbar,
   border-bottom: 1px solid var(--border);
 }
 
-.darkroom-scope .auto-optimize-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
-  font-size: 0.79rem;
-  font-weight: 700;
-  transition: all 0.14s ease;
-}
-
-.darkroom-scope .auto-optimize-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink-on-accent);
-}
-
 .darkroom-scope .history-actions {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin-left: auto;
 }
 
 /* Studio Tabs */

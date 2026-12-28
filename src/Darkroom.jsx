@@ -12,6 +12,7 @@ import {
   FlipVertical2,
   FolderOpen,
   Gauge,
+  Image as ImageIcon,
   LayoutGrid,
   Lock,
   Plus,
@@ -2734,7 +2735,7 @@ export default function Darkroom({ isActive = true, onCountChange }) {
               <span className="dz-sheet" />
               <span className="dz-sheet" />
               <span className="dz-sheet">
-                <Upload size={25} strokeWidth={2} />
+                <ImageIcon size={25} strokeWidth={2} />
               </span>
             </div>
 

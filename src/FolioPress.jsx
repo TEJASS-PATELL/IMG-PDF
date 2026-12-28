@@ -2210,7 +2210,7 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
                   <span className="dz-sheet" />
                   <span className="dz-sheet" />
                   <span className="dz-sheet">
-                    {isImporting ? <Loader2 size={28} className="spin" /> : <Upload size={28} />}
+                    {isImporting ? <Loader2 size={28} className="spin" /> : <FileText size={28} />}
                   </span>
                 </div>
                 {isImporting ? (

@@ -4012,14 +4012,16 @@ body::-webkit-scrollbar,
 .foliopress-scope .dropzone {
   min-height: 448px;
   padding: 48px 32px;
-  border: 1px dashed var(--border-strong);
+  border: 2px dashed #8ea9cc;
   border-radius: var(--r-lg);
-  background: var(--bg-subtle);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08), transparent 62%),
+    #f7faff;
+  box-shadow: none;
   transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .darkroom-scope .dropzone,
@@ -4054,9 +4056,63 @@ body::-webkit-scrollbar,
 .foliopress-scope .dropzone:hover,
 .foliopress-scope .dropzone.is-over {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-xs);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.12), transparent 62%),
+    #f2f7ff;
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.darkroom-scope .dz-stack,
+.foliopress-scope .dz-stack {
+  width: 82px;
+  height: 86px;
+  margin-bottom: 24px;
+}
+
+.darkroom-scope .dz-sheet:nth-child(3),
+.foliopress-scope .dz-sheet:nth-child(3) {
+  color: var(--accent);
+  border-color: #b9cce7;
+  box-shadow: none;
+}
+
+.darkroom-scope .dropzone:hover .dz-sheet:nth-child(3),
+.foliopress-scope .dropzone:hover .dz-sheet:nth-child(3) {
+  background: #e8f0ff;
+  color: var(--accent-hover);
+}
+
+.darkroom-scope .dropzone .btn,
+.foliopress-scope .dropzone .btn {
+  height: 36px;
+  min-height: 36px;
+  line-height: 1;
+  padding-inline: 20px;
+  border-radius: 8px;
+  transition:
+    background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.darkroom-scope .dz-formats,
+.foliopress-scope .dz-formats {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.darkroom-scope .dz-format-tag,
+.foliopress-scope .dz-format-tag {
+  min-width: 46px;
+  padding: 4px 10px;
+  border-color: #d7e2f0;
+  border-radius: 999px;
+  color: #405775;
+  background: #ffffff;
+  font-size: 0.68rem;
 }
 
 .darkroom-scope .preview-card,
@@ -4157,5 +4213,12 @@ body::-webkit-scrollbar,
   .foliopress-scope .dropzone {
     min-height: 360px;
     padding: 36px 20px;
+  }
+
+  .darkroom-scope .dz-stack,
+  .foliopress-scope .dz-stack {
+    width: 72px;
+    height: 78px;
+    margin-bottom: 20px;
   }
 }

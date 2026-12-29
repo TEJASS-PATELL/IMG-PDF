@@ -1304,7 +1304,7 @@ body::-webkit-scrollbar,
 .darkroom-scope .controls-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 16px;
   display: flex;
@@ -2795,7 +2795,7 @@ body::-webkit-scrollbar,
   padding: 8px;
   flex: 1 1 auto;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: auto;
   -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
@@ -3314,7 +3314,7 @@ body::-webkit-scrollbar,
 .foliopress-scope .settings-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -4208,6 +4208,16 @@ body::-webkit-scrollbar,
 
 /* 4. Phone Primary Breakpoint (iPhone / Android Portrait) */
 @media (max-width: 680px) {
+  .darkroom-scope .controls-body,
+  .foliopress-scope .settings-body {
+    overflow-y: visible;
+  }
+
+  .foliopress-scope .page-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+
   /* Prevent iOS Safari auto-zoom when focusing inputs */
   .unified-shell input[type="text"],
   .unified-shell input[type="number"],

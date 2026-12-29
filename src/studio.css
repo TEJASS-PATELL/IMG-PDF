@@ -1,6 +1,7 @@
 /* ==========================================================================
    Local Media Suite — Editorial White Studio Theme (Paper, Ink & Blue)
    Zero Gradients · Zero Glassmorphism · 1px Architectural Borders · 8px Grid
+   Mobile-Optimized Smooth Responsive Edition
    File: src/studio.css
    ========================================================================== */
 
@@ -21,13 +22,13 @@
   --border-strong: #b8c5ce;
   --border-subtle: #e8edf1;
 
-  /* 2. Typography Ink */
+  /* Typography Ink */
   --ink: #111b24;
   --ink-secondary: #3e4b56;
   --ink-muted: #63717d;
   --ink-on-accent: #ffffff;
 
-  /* 3. Single editorial accent (clear blue) */
+  /* Single editorial accent (clear blue) */
   --accent: #006aff;
   --accent-hover: #1e53af;
   --accent-soft: #eff6ff;
@@ -61,6 +62,10 @@
 
   /* Layout & Typography */
   --topbar-h: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -69,7 +74,7 @@
 }
 
 /* ==========================================================================
-   Global Base & Scrollbar Polish
+   Global Base, Touch Polish & Scrollbar Hygiene
    ========================================================================== */
 
 *,
@@ -80,12 +85,15 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
+  min-width: 320px;
   background: var(--bg-page);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -94,12 +102,7 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  scrollbar-width: none;
-}
-
-html,
-body {
+  overflow-x: clip;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -117,6 +120,18 @@ body::-webkit-scrollbar,
   color: var(--accent);
 }
 
+.unified-shell,
+.unified-shell * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.unified-shell img {
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+
 .unified-shell button,
 .unified-shell input,
 .unified-shell select,
@@ -124,6 +139,13 @@ body::-webkit-scrollbar,
   font-family: inherit;
   font-size: inherit;
   color: inherit;
+}
+
+.unified-shell button,
+.unified-shell a,
+.unified-shell label,
+.unified-shell [role="button"] {
+  touch-action: manipulation;
 }
 
 .unified-shell button {
@@ -139,29 +161,12 @@ body::-webkit-scrollbar,
 
 .unified-shell button:focus-visible,
 .unified-shell input:focus-visible,
+.unified-shell select:focus-visible,
+.unified-shell textarea:focus-visible,
 .unified-shell a:focus-visible,
 .unified-shell [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* Hide scrollbars while preserving normal scrolling */
-.unified-shell ::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
-}
-
-.unified-shell ::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.unified-shell ::-webkit-scrollbar-thumb {
-  background: transparent;
-}
-
-.unified-shell ::-webkit-scrollbar-thumb:hover {
-  background: transparent;
 }
 
 /* ==========================================================================
@@ -170,30 +175,24 @@ body::-webkit-scrollbar,
 
 .unified-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-page);
   color: var(--ink);
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.unified-shell,
-.unified-shell * {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
 }
 
 .unified-topbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: var(--topbar-h);
+  min-height: calc(var(--topbar-h) + var(--safe-top));
+  padding-top: var(--safe-top);
   background: var(--bg-page);
   border-bottom: 1px solid var(--border);
 }
 
 .unified-topbar-inner {
   width: min(1392px, 100% - 48px);
-  height: 100%;
+  height: var(--topbar-h);
   margin-inline: auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -212,6 +211,7 @@ body::-webkit-scrollbar,
   border-radius: var(--r-md);
   background: var(--bg-subtle);
   border: 1px solid var(--border);
+  max-width: 100%;
 }
 
 .tool-switch-btn {
@@ -259,6 +259,7 @@ body::-webkit-scrollbar,
   font-variant-numeric: tabular-nums;
   background: var(--bg-muted);
   color: var(--ink-secondary);
+  flex-shrink: 0;
 }
 
 .tool-switch-btn.is-active .tool-switch-badge {
@@ -322,6 +323,203 @@ body::-webkit-scrollbar,
   }
 }
 
+@keyframes studioSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SHARED EDITORIAL FINISH (Darkroom + FolioPress Unified Tokens)
+   ========================================================================== */
+
+.darkroom-scope,
+.foliopress-scope {
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.darkroom-scope .kbd,
+.foliopress-scope .kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.darkroom-scope .dz-stack,
+.foliopress-scope .dz-stack {
+  position: relative;
+  width: 82px;
+  height: 86px;
+  margin-bottom: 24px;
+}
+
+.darkroom-scope .dz-sheet,
+.foliopress-scope .dz-sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.darkroom-scope .dz-sheet:nth-child(1),
+.foliopress-scope .dz-sheet:nth-child(1) {
+  transform: rotate(-7deg) translate(-6px, 4px);
+  background: var(--bg-muted);
+}
+
+.darkroom-scope .dz-sheet:nth-child(2),
+.foliopress-scope .dz-sheet:nth-child(2) {
+  transform: rotate(5deg) translate(6px, 2px);
+  background: var(--bg-subtle);
+}
+
+.darkroom-scope .dz-sheet:nth-child(3),
+.foliopress-scope .dz-sheet:nth-child(3) {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  border-color: #b9cce7;
+  box-shadow: none;
+}
+
+.darkroom-scope .dz-formats,
+.foliopress-scope .dz-formats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 24px;
+}
+
+.darkroom-scope .dz-format-tag,
+.foliopress-scope .dz-format-tag {
+  min-width: 46px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d7e2f0;
+  background: #ffffff;
+  color: #405775;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.darkroom-scope .dropzone,
+.foliopress-scope .dropzone {
+  width: 100%;
+  max-width: 784px;
+  min-height: 448px;
+  margin-inline: auto;
+  padding: 48px 32px;
+  border: 2px dashed #8ea9cc;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08), transparent 62%),
+    #f7faff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.darkroom-scope .dropzone h2,
+.foliopress-scope .dropzone h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.darkroom-scope .dropzone p,
+.foliopress-scope .dropzone p {
+  max-width: 390px;
+  margin: 0 0 24px;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.darkroom-scope .dropzone .btn,
+.foliopress-scope .dropzone .btn {
+  height: 36px;
+  min-height: 36px;
+  line-height: 1;
+  padding-inline: 20px;
+  border-radius: 8px;
+  transition:
+    background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.foliopress-scope .dropzone.is-over {
+  border-color: var(--accent);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.12), transparent 62%),
+    #f2f7ff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .darkroom-scope .dropzone:hover,
+  .foliopress-scope .dropzone:hover {
+    border-color: var(--accent);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.12), transparent 62%),
+      #f2f7ff;
+    transform: translateY(-1px);
+  }
+
+  .darkroom-scope .dropzone:hover .dz-sheet:nth-child(1),
+  .foliopress-scope .dropzone:hover .dz-sheet:nth-child(1) {
+    transform: rotate(-11deg) translate(-10px, 6px);
+  }
+
+  .darkroom-scope .dropzone:hover .dz-sheet:nth-child(2),
+  .foliopress-scope .dropzone:hover .dz-sheet:nth-child(2) {
+    transform: rotate(9deg) translate(10px, 3px);
+  }
+
+  .darkroom-scope .dropzone:hover .dz-sheet:nth-child(3),
+  .foliopress-scope .dropzone:hover .dz-sheet:nth-child(3) {
+    background: #e8f0ff;
+    color: var(--accent-hover);
+  }
+
+  .darkroom-scope .btn:hover:not(:disabled),
+  .foliopress-scope .btn:hover:not(:disabled),
+  .darkroom-scope .icon-text-btn:hover:not(:disabled),
+  .foliopress-scope .btn-tool:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
 /* ==========================================================================
    SCOPE 1: DARKROOM IMAGE STUDIO (.darkroom-scope)
    ========================================================================== */
@@ -329,11 +527,11 @@ body::-webkit-scrollbar,
 .darkroom-scope .darkroom-shell {
   position: relative;
   min-height: calc(100vh - var(--topbar-h));
+  min-height: calc(100dvh - var(--topbar-h));
   background: var(--bg-page);
   padding: 0 0 56px;
 }
 
-/* Clean Editorial White — No Blobs or Haze */
 .darkroom-scope .ambient,
 .darkroom-scope .grain {
   display: none;
@@ -346,12 +544,12 @@ body::-webkit-scrollbar,
 
 /* Hero */
 .darkroom-scope .hero {
-  padding: 48px 0 32px;
+  padding: 40px 0 32px;
   text-align: center;
 }
 
 .darkroom-scope .hero-copy {
-  max-width: 720px;
+  max-width: 740px;
   margin-inline: auto;
 }
 
@@ -359,11 +557,12 @@ body::-webkit-scrollbar,
   margin: 0 0 12px;
   font-family: var(--font-serif);
   font-size: clamp(2.1rem, 3.8vw, 3.15rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--ink);
-  font-variation-settings: "opsz" 72, "SOFT" 40;
+  font-variation-settings: "opsz" 60;
+  text-wrap: balance;
 }
 
 .darkroom-scope .hero-copy h1 span {
@@ -373,7 +572,7 @@ body::-webkit-scrollbar,
 
 .darkroom-scope .hero-copy p {
   margin: 0 auto;
-  max-width: 560px;
+  max-width: 600px;
   font-size: 0.98rem;
   color: var(--ink-secondary);
   line-height: 1.65;
@@ -392,11 +591,16 @@ body::-webkit-scrollbar,
   font-weight: 600;
   letter-spacing: -0.005em;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
 .darkroom-scope .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .darkroom-scope .btn-sm {
@@ -455,7 +659,11 @@ body::-webkit-scrollbar,
   color: var(--ink-secondary);
   font-size: 0.78rem;
   font-weight: 600;
-  transition: all 0.14s ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .darkroom-scope .icon-text-btn:hover:not(:disabled) {
@@ -466,25 +674,7 @@ body::-webkit-scrollbar,
 
 /* Empty Dropzone */
 .darkroom-scope .empty-workspace {
-  padding: 8px 0 32px;
-}
-
-.darkroom-scope .dropzone {
-  max-width: 784px;
-  margin-inline: auto;
-  padding: 72px 32px;
-  border-radius: var(--r-lg);
-  border: 1px dashed var(--border-strong);
-  background: var(--bg-subtle);
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.darkroom-scope .dropzone:hover {
-  border-color: var(--accent);
-  background: var(--bg-card);
-  transform: translateY(-2px);
+  padding: 0 0 32px;
 }
 
 .darkroom-scope .drop-icon {
@@ -504,21 +694,6 @@ body::-webkit-scrollbar,
   background: var(--accent);
   border-color: var(--accent);
   color: var(--ink-on-accent);
-}
-
-.darkroom-scope .dropzone h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.darkroom-scope .dropzone p {
-  margin: 0 0 24px;
-  color: var(--ink-secondary);
-  font-size: 0.94rem;
 }
 
 .darkroom-scope .drop-badges {
@@ -544,14 +719,16 @@ body::-webkit-scrollbar,
 .darkroom-scope .workspace {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .darkroom-scope .filmstrip-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
   padding: 16px;
+  min-width: 0;
 }
 
 .darkroom-scope .filmstrip-head {
@@ -617,9 +794,10 @@ body::-webkit-scrollbar,
   align-items: center;
   gap: 10px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
   padding: 2px 0 6px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
 }
 
 .darkroom-scope .thumb {
@@ -631,6 +809,7 @@ body::-webkit-scrollbar,
   padding: 0;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
+  scroll-snap-align: start;
   transition: border-color 0.14s ease, transform 0.14s ease;
 }
 
@@ -704,6 +883,7 @@ body::-webkit-scrollbar,
   color: var(--ink-muted);
   display: grid;
   place-items: center;
+  scroll-snap-align: start;
   transition: all 0.14s ease;
 }
 
@@ -716,8 +896,8 @@ body::-webkit-scrollbar,
 /* 2-Column Studio Grid */
 .darkroom-scope .editor-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) 392px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -725,10 +905,12 @@ body::-webkit-scrollbar,
 .darkroom-scope .preview-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .darkroom-scope .card-topline {
@@ -739,6 +921,7 @@ body::-webkit-scrollbar,
   padding: 14px 18px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-card);
+  min-width: 0;
 }
 
 .darkroom-scope .file-title {
@@ -748,6 +931,8 @@ body::-webkit-scrollbar,
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .darkroom-scope .preview-actions {
@@ -793,7 +978,7 @@ body::-webkit-scrollbar,
 .darkroom-scope .compare-wrap {
   position: relative;
   min-height: 448px;
-  height: min(560px, 60vh);
+  height: min(560px, 60dvh);
   padding: 28px;
   display: flex;
   align-items: center;
@@ -804,10 +989,13 @@ body::-webkit-scrollbar,
     linear-gradient(90deg, var(--bg-desk-grid) 1px, transparent 1px);
   background-size: 24px 24px;
   overflow: hidden;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .darkroom-scope .compare-wrap.mode-split {
   cursor: ew-resize;
+  touch-action: none;
 }
 
 .darkroom-scope .compare-ratio-frame {
@@ -909,6 +1097,9 @@ body::-webkit-scrollbar,
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .darkroom-scope .preview-tag.before {
@@ -1014,6 +1205,7 @@ body::-webkit-scrollbar,
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .darkroom-scope .metric-label {
@@ -1047,14 +1239,17 @@ body::-webkit-scrollbar,
 /* Right Controls Sidebar */
 .darkroom-scope .controls-card {
   position: sticky;
-  top: calc(var(--topbar-h) + 20px);
+  top: calc(var(--topbar-h) + var(--safe-top) + 20px);
+  width: 360px;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--topbar-h) - 40px);
+  max-height: calc(100dvh - var(--topbar-h) - 40px);
   overflow: hidden;
+  min-width: 0;
 }
 
 .darkroom-scope .controls-header {
@@ -1092,6 +1287,7 @@ body::-webkit-scrollbar,
   font-weight: 600;
   color: var(--ink-secondary);
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1108,6 +1304,8 @@ body::-webkit-scrollbar,
 .darkroom-scope .controls-body {
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -1147,6 +1345,7 @@ body::-webkit-scrollbar,
 
 .darkroom-scope .segmented button {
   flex: 1 1 0;
+  min-width: 0;
   height: 32px;
   border-radius: var(--r-xs);
   font-size: 0.76rem;
@@ -1225,6 +1424,7 @@ body::-webkit-scrollbar,
   border-radius: 999px;
   outline: none;
   cursor: pointer;
+  touch-action: pan-y;
 }
 
 .darkroom-scope .quality-range {
@@ -1290,6 +1490,7 @@ body::-webkit-scrollbar,
   width: 36px;
   height: 20px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .darkroom-scope .switch input {
@@ -1362,6 +1563,7 @@ body::-webkit-scrollbar,
   color: var(--accent);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .darkroom-scope .target-size input {
@@ -1437,6 +1639,8 @@ body::-webkit-scrollbar,
   border: 1px solid var(--border);
   cursor: crosshair;
   line-height: 0;
+  touch-action: none;
+  user-select: none;
 }
 
 .darkroom-scope .crop-stage-img {
@@ -1457,6 +1661,7 @@ body::-webkit-scrollbar,
   border: 1.5px solid #ffffff;
   box-shadow: 0 0 0 9999px rgba(20, 20, 19, 0.56);
   cursor: move;
+  touch-action: none;
 }
 
 .darkroom-scope .crop-size-tag {
@@ -1481,6 +1686,7 @@ body::-webkit-scrollbar,
   border-radius: var(--r-xs);
   background: #ffffff;
   border: 2px solid var(--accent);
+  touch-action: none;
 }
 
 .darkroom-scope .crop-corner.tl { top: -7px; left: -7px; cursor: nwse-resize; }
@@ -1527,7 +1733,7 @@ body::-webkit-scrollbar,
 /* Resize Inputs */
 .darkroom-scope .resize-grid {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 8px;
   align-items: end;
 }
@@ -1536,6 +1742,7 @@ body::-webkit-scrollbar,
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .darkroom-scope .resize-grid label span {
@@ -1546,6 +1753,7 @@ body::-webkit-scrollbar,
 
 .darkroom-scope .resize-grid input {
   width: 100%;
+  min-width: 0;
   height: 38px;
   padding: 0 10px;
   border-radius: var(--r-sm);
@@ -1588,6 +1796,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 8px 10px;
   border-radius: var(--r-sm);
@@ -1607,8 +1816,8 @@ body::-webkit-scrollbar,
 }
 
 .darkroom-scope .dpi-inline input {
-  width: 50px;
-  height: 24px;
+  width: 54px;
+  height: 26px;
   padding: 0 4px;
   border-radius: var(--r-xs);
   border: 1px solid var(--border);
@@ -1683,6 +1892,7 @@ body::-webkit-scrollbar,
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
 .darkroom-scope .naming-input {
@@ -1703,45 +1913,57 @@ body::-webkit-scrollbar,
 
 .darkroom-scope .quick-export-split .btn {
   flex: 1;
+  min-width: 0;
   height: 34px;
   font-size: 0.8rem;
 }
 
-/* Sticky Mobile Action Dock (Solid, No Glassmorphism) */
+/* Sticky Mobile Action Dock (Solid, Floating Editorial Bar) */
 .darkroom-scope .mobile-action-dock {
   display: none;
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  padding: 12px 16px;
-  background: var(--bg-page);
-  border-top: 1px solid var(--border);
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + var(--safe-bottom));
+  z-index: 45;
+  padding: 10px 12px;
+  border-radius: var(--r-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-paper);
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .darkroom-scope .mobile-dock-meta {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .darkroom-scope .mobile-dock-meta strong {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .darkroom-scope .mobile-dock-meta span {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .darkroom-scope .mobile-dock-buttons {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 /* Footer */
@@ -1780,6 +2002,7 @@ body::-webkit-scrollbar,
 .darkroom-scope .footer-note {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 0.82rem;
   color: var(--ink-secondary);
@@ -1798,11 +2021,12 @@ body::-webkit-scrollbar,
   display: grid;
   place-items: center;
   padding: 24px;
+  overscroll-behavior: contain;
 }
 
 .darkroom-scope .merge-modal {
   width: min(1040px, 100%);
-  max-height: min(90vh, 820px);
+  max-height: min(90dvh, 820px);
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
@@ -1816,8 +2040,10 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .darkroom-scope .merge-title {
@@ -1825,6 +2051,7 @@ body::-webkit-scrollbar,
   align-items: center;
   gap: 12px;
   color: var(--accent);
+  min-width: 0;
 }
 
 .darkroom-scope .merge-title strong {
@@ -1856,6 +2083,8 @@ body::-webkit-scrollbar,
   flex-direction: column;
   gap: 14px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .darkroom-scope .merge-stage {
@@ -1905,6 +2134,8 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 0.8rem;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
@@ -1920,6 +2151,9 @@ body::-webkit-scrollbar,
   display: flex;
   gap: 8px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
 }
 
@@ -1933,6 +2167,7 @@ body::-webkit-scrollbar,
   border: 1px solid var(--border);
   background: var(--bg-card);
   opacity: 0.6;
+  scroll-snap-align: start;
   transition: all 0.14s ease;
 }
 
@@ -1988,8 +2223,8 @@ body::-webkit-scrollbar,
 }
 
 .darkroom-scope .merge-order-chip button {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: var(--r-xs);
   display: grid;
   place-items: center;
@@ -2007,6 +2242,8 @@ body::-webkit-scrollbar,
   flex-direction: column;
   gap: 16px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .darkroom-scope .merge-layout-grid {
@@ -2066,8 +2303,8 @@ body::-webkit-scrollbar,
 }
 
 .darkroom-scope .color-swatch {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--r-xs);
   background: var(--swatch-color, #ffffff);
   border: 1px solid var(--border-strong);
@@ -2106,6 +2343,7 @@ body::-webkit-scrollbar,
   background: rgba(246, 245, 241, 0.88);
   display: grid;
   place-items: center;
+  padding: 20px;
   pointer-events: none;
 }
 
@@ -2120,6 +2358,7 @@ body::-webkit-scrollbar,
   border: 1.5px dashed var(--accent);
   color: var(--accent);
   box-shadow: var(--shadow-paper);
+  text-align: center;
 }
 
 .darkroom-scope .drop-overlay-card strong {
@@ -2157,6 +2396,7 @@ body::-webkit-scrollbar,
   font-weight: 600;
   box-shadow: var(--shadow-paper);
   animation: studioToastIn 0.18s ease;
+  max-width: min(360px, calc(100vw - 32px));
 }
 
 .darkroom-scope .toast-good {
@@ -2181,6 +2421,7 @@ body::-webkit-scrollbar,
 
 .foliopress-scope .app {
   min-height: calc(100vh - var(--topbar-h));
+  min-height: calc(100dvh - var(--topbar-h));
   display: flex;
   flex-direction: column;
   background: var(--bg-page);
@@ -2194,6 +2435,10 @@ body::-webkit-scrollbar,
 .foliopress-scope .workspace {
   flex: 1 0 auto;
   padding: 40px 0 32px;
+}
+
+.foliopress-scope .workspace--empty {
+  padding-top: 40px;
 }
 
 .foliopress-scope .container {
@@ -2231,11 +2476,12 @@ body::-webkit-scrollbar,
   margin: 0 0 12px;
   font-family: var(--font-serif);
   font-size: clamp(2.1rem, 3.8vw, 3.15rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--ink);
-  font-variation-settings: "opsz" 72, "SOFT" 40;
+  font-variation-settings: "opsz" 60;
+  text-wrap: balance;
 }
 
 .foliopress-scope .intro h1 span {
@@ -2299,18 +2545,9 @@ body::-webkit-scrollbar,
   color: var(--accent);
 }
 
-.foliopress-scope .kbd,
-.darkroom-scope .kbd {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 6px;
-  border-radius: var(--r-xs);
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink);
+.foliopress-scope .upload-notice {
+  width: min(460px, 100%);
+  margin: 16px auto 0;
 }
 
 /* Buttons */
@@ -2326,11 +2563,16 @@ body::-webkit-scrollbar,
   font-weight: 600;
   letter-spacing: -0.005em;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
 .foliopress-scope .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .foliopress-scope .btn-sm {
@@ -2394,7 +2636,11 @@ body::-webkit-scrollbar,
   color: var(--ink-secondary);
   font-size: 0.78rem;
   font-weight: 600;
-  transition: all 0.14s ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .foliopress-scope .btn-tool:hover:not(:disabled) {
@@ -2425,7 +2671,7 @@ body::-webkit-scrollbar,
 .foliopress-scope .studio {
   position: relative;
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr) 336px;
+  grid-template-columns: 260px minmax(0, 1fr) 360px;
   gap: 20px;
   align-items: start;
 }
@@ -2459,134 +2705,22 @@ body::-webkit-scrollbar,
   box-shadow: var(--shadow-paper);
 }
 
-/* Empty State Dropzone */
-.foliopress-scope .dropzone {
-  min-height: 448px;
-  padding: 56px 32px;
-  border-radius: var(--r-lg);
-  border: 1px dashed var(--border-strong);
-  background: var(--bg-subtle);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.foliopress-scope .dropzone:hover,
-.foliopress-scope .dropzone.is-over {
-  border-color: var(--accent);
-  background: var(--bg-card);
-  transform: translateY(-2px);
-}
-
-.foliopress-scope .dz-stack,
-.darkroom-scope .dz-stack {
-  position: relative;
-  width: 72px;
-  height: 78px;
-  margin-bottom: 24px;
-}
-
-.foliopress-scope .dz-sheet,
-.darkroom-scope .dz-sheet {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-md);
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.foliopress-scope .dz-sheet:nth-child(1),
-.darkroom-scope .dz-sheet:nth-child(1) {
-  transform: rotate(-7deg) translate(-6px, 4px);
-  background: var(--bg-muted);
-}
-
-.foliopress-scope .dz-sheet:nth-child(2),
-.darkroom-scope .dz-sheet:nth-child(2) {
-  transform: rotate(5deg) translate(6px, 2px);
-  background: var(--bg-subtle);
-}
-
-.foliopress-scope .dz-sheet:nth-child(3),
-.darkroom-scope .dz-sheet:nth-child(3) {
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-xs);
-}
-
-.foliopress-scope .dropzone:hover .dz-sheet:nth-child(1),
-.darkroom-scope .dropzone:hover .dz-sheet:nth-child(1) {
-  transform: rotate(-11deg) translate(-10px, 6px);
-}
-
-.foliopress-scope .dropzone:hover .dz-sheet:nth-child(2),
-.darkroom-scope .dropzone:hover .dz-sheet:nth-child(2) {
-  transform: rotate(9deg) translate(10px, 3px);
-}
-
-.foliopress-scope .dropzone:hover .dz-sheet:nth-child(3),
-.darkroom-scope .dropzone:hover .dz-sheet:nth-child(3) {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink-on-accent);
-}
-
-.foliopress-scope .dropzone h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: 1.48rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.foliopress-scope .dropzone p {
-  margin: 0 0 24px;
-  max-width: 390px;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.foliopress-scope .dz-formats,
-.darkroom-scope .dz-formats {
-  display: flex;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.foliopress-scope .dz-format-tag,
-.darkroom-scope .dz-format-tag {
-  padding: 3px 10px;
-  border-radius: var(--r-xs);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--ink-secondary);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-}
-
 /* Panels (Pages & Settings) */
 .foliopress-scope .panel {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  min-width: 0;
 }
 
 .foliopress-scope .pages-panel {
   position: sticky;
-  top: calc(var(--topbar-h) + 20px);
-  max-height: calc(100vh - var(--topbar-h) - 40px);
+  top: calc(var(--topbar-h) + var(--safe-top) + 20px);
+  max-height: calc(100dvh - var(--topbar-h) - 40px);
 }
 
 .foliopress-scope .panel-head {
@@ -2661,6 +2795,8 @@ body::-webkit-scrollbar,
   padding: 8px;
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2819,10 +2955,12 @@ body::-webkit-scrollbar,
 .foliopress-scope .stage {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .foliopress-scope .stage-toolbar {
@@ -2838,6 +2976,7 @@ body::-webkit-scrollbar,
 .foliopress-scope .stage-title {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .foliopress-scope .stage-title strong {
@@ -2882,6 +3021,7 @@ body::-webkit-scrollbar,
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
 }
 
 .foliopress-scope .filter-pill {
@@ -2893,6 +3033,8 @@ body::-webkit-scrollbar,
   color: var(--ink-secondary);
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.14s ease;
 }
 
@@ -2914,6 +3056,8 @@ body::-webkit-scrollbar,
   font-size: 0.73rem;
   font-weight: 700;
   color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .foliopress-scope .filter-apply-all:hover {
@@ -2924,6 +3068,7 @@ body::-webkit-scrollbar,
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .foliopress-scope .zoom-val {
@@ -2942,6 +3087,8 @@ body::-webkit-scrollbar,
   display: grid;
   place-items: center;
   overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background-color: var(--bg-desk);
   background-image:
     linear-gradient(var(--bg-desk-grid) 1px, transparent 1px),
@@ -2963,10 +3110,14 @@ body::-webkit-scrollbar,
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .foliopress-scope .paper-wrap {
   transition: transform 0.16s ease;
+  max-width: 100%;
 }
 
 .foliopress-scope .paper {
@@ -2976,6 +3127,7 @@ body::-webkit-scrollbar,
   border: 1px solid rgba(20, 20, 19, 0.08);
   box-shadow: var(--shadow-paper);
   overflow: hidden;
+  max-width: 100%;
 }
 
 .foliopress-scope .paper-content {
@@ -3031,6 +3183,7 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 10px;
 }
@@ -3125,6 +3278,7 @@ body::-webkit-scrollbar,
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   padding: 9px 11px;
+  min-width: 0;
 }
 
 .foliopress-scope .gauge-stat-card dt {
@@ -3133,6 +3287,9 @@ body::-webkit-scrollbar,
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .foliopress-scope .gauge-stat-card dd {
@@ -3141,18 +3298,24 @@ body::-webkit-scrollbar,
   font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Right Settings Panel */
 .foliopress-scope .settings {
   position: sticky;
-  top: calc(var(--topbar-h) + 20px);
-  max-height: calc(100vh - var(--topbar-h) - 40px);
+  top: calc(var(--topbar-h) + var(--safe-top) + 20px);
+  width: 360px;
+  max-height: calc(100dvh - var(--topbar-h) - 40px);
 }
 
 .foliopress-scope .settings-body {
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .foliopress-scope .group {
@@ -3244,6 +3407,7 @@ body::-webkit-scrollbar,
   );
   outline: none;
   cursor: pointer;
+  touch-action: pan-y;
 }
 
 .foliopress-scope .range::-webkit-slider-thumb {
@@ -3311,6 +3475,7 @@ body::-webkit-scrollbar,
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
 .foliopress-scope .hint {
@@ -3502,11 +3667,12 @@ body::-webkit-scrollbar,
   display: grid;
   place-items: center;
   padding: 24px;
+  overscroll-behavior: contain;
 }
 
 .foliopress-scope .crop-modal {
   width: min(920px, 100%);
-  max-height: min(92vh, 840px);
+  max-height: min(92dvh, 840px);
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
@@ -3523,6 +3689,7 @@ body::-webkit-scrollbar,
   gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .foliopress-scope .crop-title {
@@ -3543,10 +3710,12 @@ body::-webkit-scrollbar,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   padding: 10px 20px;
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .foliopress-scope .crop-ratios {
@@ -3556,6 +3725,8 @@ body::-webkit-scrollbar,
   border-radius: var(--r-sm);
   background: var(--bg-muted);
   border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 .foliopress-scope .crop-btn {
@@ -3565,6 +3736,7 @@ body::-webkit-scrollbar,
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-secondary);
+  white-space: nowrap;
 }
 
 .foliopress-scope .crop-btn.is-on {
@@ -3575,13 +3747,14 @@ body::-webkit-scrollbar,
 
 .foliopress-scope .crop-canvas-stage {
   flex: 1 1 auto;
-  min-height: 300px;
-  max-height: 58vh;
+  min-height: 260px;
+  max-height: 58dvh;
   padding: 24px;
   display: grid;
   place-items: center;
   background: #141413;
   overflow: hidden;
+  touch-action: none;
 }
 
 .foliopress-scope .crop-frame {
@@ -3597,7 +3770,7 @@ body::-webkit-scrollbar,
 .foliopress-scope .crop-img {
   display: block;
   max-width: 100%;
-  max-height: calc(58vh - 48px);
+  max-height: calc(58dvh - 48px);
   width: auto;
   height: auto;
   pointer-events: none;
@@ -3657,6 +3830,7 @@ body::-webkit-scrollbar,
   padding: 14px 20px;
   border-top: 1px solid var(--border);
   background: var(--bg-card);
+  flex-shrink: 0;
 }
 
 .foliopress-scope .crop-foot-note {
@@ -3673,11 +3847,14 @@ body::-webkit-scrollbar,
 /* Mini Modals (Password & Shortcuts) */
 .foliopress-scope .mini-modal {
   width: min(440px, 100%);
+  max-height: 90dvh;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-modal);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .foliopress-scope .mini-modal-head {
@@ -3686,6 +3863,7 @@ body::-webkit-scrollbar,
   justify-content: space-between;
   padding: 16px 18px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .foliopress-scope .mini-modal-title-wrap {
@@ -3717,6 +3895,8 @@ body::-webkit-scrollbar,
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 .foliopress-scope .mini-modal-foot {
@@ -3726,6 +3906,7 @@ body::-webkit-scrollbar,
   padding: 12px 18px;
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .foliopress-scope .shortcut-list {
@@ -3803,45 +3984,131 @@ body::-webkit-scrollbar,
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Mobile-First Clean Adaptation)
+   Touch / Coarse Pointer Ergonomics (Phones & Tablets)
    ========================================================================== */
 
+@media (hover: none), (pointer: coarse) {
+  .darkroom-scope .thumb-remove {
+    opacity: 0.94;
+    width: 24px;
+    height: 24px;
+  }
+
+  .darkroom-scope .quality-range,
+  .darkroom-scope .tuning-field input[type="range"],
+  .foliopress-scope .range {
+    height: 6px;
+  }
+
+  .darkroom-scope .quality-range::-webkit-slider-thumb,
+  .darkroom-scope .tuning-field input[type="range"]::-webkit-slider-thumb,
+  .foliopress-scope .range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    border-width: 2.5px;
+  }
+
+  .darkroom-scope .quality-range::-moz-range-thumb,
+  .darkroom-scope .tuning-field input[type="range"]::-moz-range-thumb,
+  .foliopress-scope .range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-width: 2.5px;
+  }
+
+  .darkroom-scope .moving-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .darkroom-scope .crop-corner {
+    width: 20px;
+    height: 20px;
+  }
+
+  .darkroom-scope .crop-corner.tl { top: -10px; left: -10px; }
+  .darkroom-scope .crop-corner.tr { top: -10px; right: -10px; }
+  .darkroom-scope .crop-corner.bl { bottom: -10px; left: -10px; }
+  .darkroom-scope .crop-corner.br { bottom: -10px; right: -10px; }
+
+  .foliopress-scope .crop-corner-handle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .foliopress-scope .crop-edge-handle {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Consolidated, Zero-Conflict Cascade)
+   ========================================================================== */
+
+/* 1. Compact Desktop / Large Tablet */
 @media (max-width: 1180px) {
   .foliopress-scope .studio {
     grid-template-columns: 248px minmax(0, 1fr);
   }
 
+  .foliopress-scope .studio--empty {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 784px;
+  }
+
   .foliopress-scope .settings {
     grid-column: 1 / -1;
     position: static;
+    width: 100%;
     max-height: none;
   }
 }
 
+/* 2. Medium Tablet */
 @media (max-width: 1080px) {
   .darkroom-scope .editor-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .darkroom-scope .controls-card {
     position: static;
+    width: 100%;
     max-height: none;
   }
 
   .darkroom-scope .merge-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .darkroom-scope .merge-preview-pane {
     border-right: none;
     border-bottom: 1px solid var(--border);
+    overflow-y: visible;
+  }
+
+  .darkroom-scope .merge-controls-pane {
+    overflow-y: visible;
   }
 }
 
+/* 3. Small Tablet & Large Phone Landscape */
 @media (max-width: 820px) {
-  .unified-topbar-inner {
+  :root,
+  .unified-shell {
+    --topbar-h: 58px;
+  }
+
+  .unified-topbar-inner,
+  .darkroom-scope .page-width,
+  .foliopress-scope .container {
     width: calc(100% - 24px);
+  }
+
+  .unified-topbar-inner {
     grid-template-columns: 1fr;
   }
 
@@ -3852,389 +4119,25 @@ body::-webkit-scrollbar,
   .tool-switcher {
     grid-column: 1;
     justify-self: center;
-  }
-
-  .foliopress-scope .container {
-    width: calc(100% - 24px);
-  }
-
-  .foliopress-scope .workspace {
-    padding-top: 24px;
-  }
-
-  .foliopress-scope .studio,
-  .foliopress-scope .studio--empty {
-    grid-template-columns: 1fr;
-  }
-
-  .foliopress-scope .pages-panel {
-    position: static;
-    max-height: 296px;
-  }
-
-  .foliopress-scope .desk {
-    min-height: 340px;
-    padding: 20px;
-  }
-
-  .foliopress-scope .tool-label {
-    display: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .darkroom-scope .page-width {
-    width: calc(100% - 24px);
-  }
-
-  .darkroom-scope .darkroom-shell {
-    padding-bottom: 88px;
-  }
-
-  .darkroom-scope .hero {
-    padding: 32px 0 20px;
-  }
-
-  .darkroom-scope .dropzone {
-    padding: 48px 20px;
-  }
-
-  .darkroom-scope .compare-wrap {
-    min-height: 320px;
-    height: 48vh;
-    padding: 16px;
-  }
-
-  .darkroom-scope .metrics-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .darkroom-scope .mobile-action-dock {
-    display: flex;
-  }
-
-  .darkroom-scope .toast-stack {
-    left: 16px;
-    right: 16px;
-    bottom: 80px;
-    align-items: center;
-  }
-}
-
-@media (max-width: 560px) {
-  :root,
-  .unified-shell {
-    --topbar-h: 58px;
-  }
-
-  .tool-switch-btn {
-    height: 32px;
-    padding: 0 10px;
-    font-size: 0.77rem;
-    gap: 5px;
-  }
-}
-
-/* ==========================================================================
-   Reduced Motion Fallback
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ==========================================================================
-   Shared Darkroom + FolioPress finish
-   ========================================================================== */
-
-.darkroom-scope,
-.foliopress-scope {
-  color: var(--ink);
-  font-family: var(--font-sans);
-}
-
-.darkroom-scope .hero-copy h1,
-.foliopress-scope .intro h1 {
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-  font-variation-settings: "opsz" 60;
-}
-
-.darkroom-scope .hero-copy p,
-.foliopress-scope .intro p {
-  color: var(--ink-secondary);
-}
-
-.darkroom-scope .hero-copy {
-  max-width: 740px;
-}
-
-.darkroom-scope .hero-copy p {
-  max-width: 600px;
-}
-
-.darkroom-scope .hero {
-  padding-top: 40px;
-}
-
-.darkroom-scope .dropzone,
-.foliopress-scope .dropzone {
-  min-height: 448px;
-  padding: 48px 32px;
-  border: 2px dashed #8ea9cc;
-  border-radius: var(--r-lg);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08), transparent 62%),
-    #f7faff;
-  box-shadow: none;
-  transition:
-    border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.darkroom-scope .dropzone,
-.foliopress-scope .dropzone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  cursor: pointer;
-}
-
-.darkroom-scope .dropzone h2,
-.foliopress-scope .dropzone h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: 1.48rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.darkroom-scope .dropzone p,
-.foliopress-scope .dropzone p {
-  max-width: 390px;
-  margin: 0 0 24px;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.darkroom-scope .dropzone:hover,
-.foliopress-scope .dropzone:hover,
-.foliopress-scope .dropzone.is-over {
-  border-color: var(--accent);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.12), transparent 62%),
-    #f2f7ff;
-  transform: translateY(-1px);
-  box-shadow: none;
-}
-
-.darkroom-scope .dz-stack,
-.foliopress-scope .dz-stack {
-  width: 82px;
-  height: 86px;
-  margin-bottom: 24px;
-}
-
-.darkroom-scope .dz-sheet:nth-child(3),
-.foliopress-scope .dz-sheet:nth-child(3) {
-  color: var(--accent);
-  border-color: #b9cce7;
-  box-shadow: none;
-}
-
-.darkroom-scope .dropzone:hover .dz-sheet:nth-child(3),
-.foliopress-scope .dropzone:hover .dz-sheet:nth-child(3) {
-  background: #e8f0ff;
-  color: var(--accent-hover);
-}
-
-.darkroom-scope .dropzone .btn,
-.foliopress-scope .dropzone .btn {
-  height: 36px;
-  min-height: 36px;
-  line-height: 1;
-  padding-inline: 20px;
-  border-radius: 8px;
-  transition:
-    background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.darkroom-scope .dz-formats,
-.foliopress-scope .dz-formats {
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.darkroom-scope .dz-format-tag,
-.foliopress-scope .dz-format-tag {
-  min-width: 46px;
-  padding: 4px 10px;
-  border-color: #d7e2f0;
-  border-radius: 999px;
-  color: #405775;
-  background: #ffffff;
-  font-size: 0.68rem;
-}
-
-.darkroom-scope .preview-card,
-.darkroom-scope .controls-card,
-.darkroom-scope .filmstrip-card,
-.foliopress-scope .panel,
-.foliopress-scope .stage {
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-xs);
-}
-
-.darkroom-scope .controls-card,
-.foliopress-scope .settings {
-  width: 360px;
-}
-
-.darkroom-scope .editor-grid {
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 20px;
-}
-
-.foliopress-scope .studio {
-  grid-template-columns: 260px minmax(0, 1fr) 360px;
-  gap: 20px;
-}
-
-.foliopress-scope .studio--empty {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 784px;
-}
-
-.darkroom-scope .btn,
-.foliopress-scope .btn,
-.darkroom-scope .icon-text-btn,
-.foliopress-scope .btn-tool {
-  font-weight: 600;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-}
-
-.darkroom-scope .btn:hover:not(:disabled),
-.foliopress-scope .btn:hover:not(:disabled),
-.darkroom-scope .icon-text-btn:hover:not(:disabled),
-.foliopress-scope .btn-tool:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.darkroom-scope .controls-header,
-.foliopress-scope .panel-head,
-.foliopress-scope .stage-toolbar {
-  border-color: var(--border);
-}
-
-.foliopress-scope .upload-notice {
-  width: min(460px, 100%);
-  margin: 16px auto 0;
-}
-
-@media (max-width: 1180px) {
-  .foliopress-scope .studio {
-    grid-template-columns: 260px minmax(0, 1fr);
-  }
-
-  .foliopress-scope .studio--empty {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 784px;
-  }
-
-  .foliopress-scope .settings {
-    width: auto;
-  }
-}
-
-@media (max-width: 1080px) {
-  .darkroom-scope .controls-card {
-    width: auto;
-  }
-}
-
-@media (max-width: 820px) {
-  .foliopress-scope .studio,
-  .foliopress-scope .studio--empty {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 680px) {
-  .darkroom-scope .hero {
-    padding-top: 32px;
-  }
-
-  .darkroom-scope .dropzone,
-  .foliopress-scope .dropzone {
-    min-height: 360px;
-    padding: 36px 20px;
-  }
-
-  .darkroom-scope .dz-stack,
-  .foliopress-scope .dz-stack {
-    width: 72px;
-    height: 78px;
-    margin-bottom: 20px;
-  }
-}
-
-/* ==========================================================================
-   Phone-First Layout (320px to 680px)
-   Keeps actions touch-friendly and prevents panels from overflowing.
-   ========================================================================== */
-
-@media (max-width: 820px) {
-  :root,
-  .unified-shell {
-    --topbar-h: 60px;
-  }
-
-  body {
-    min-width: 320px;
-  }
-
-  .unified-topbar-inner,
-  .darkroom-scope .page-width,
-  .foliopress-scope .container {
-    width: calc(100% - 24px);
-  }
-
-  .tool-switcher {
     width: min(100%, 420px);
   }
 
   .tool-switch-btn {
-    min-height: 40px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 12px;
+  }
+
+  .darkroom-scope .hero,
+  .foliopress-scope .workspace,
+  .foliopress-scope .workspace--empty {
+    padding-top: 24px;
   }
 
   .darkroom-scope .hero-copy h1,
   .foliopress-scope .intro h1 {
-    font-size: clamp(2rem, 9vw, 3rem);
+    font-size: clamp(1.9rem, 7.5vw, 2.75rem);
   }
 
   .darkroom-scope .hero-copy p,
@@ -4253,24 +4156,23 @@ body::-webkit-scrollbar,
   }
 
   .darkroom-scope .toolbar-actions .btn {
-    min-height: 42px;
+    min-height: 40px;
   }
 
-  .darkroom-scope .filmstrip {
-    grid-auto-columns: 82px;
+  .darkroom-scope .thumb {
+    flex: 0 0 84px;
+    height: 70px;
   }
 
-  .darkroom-scope .thumb,
   .darkroom-scope .thumb-add {
-    width: 82px;
+    flex: 0 0 70px;
+    height: 70px;
   }
 
-  .darkroom-scope .compare-wrap {
-    width: 100%;
-  }
-
-  .darkroom-scope .preview-footer {
-    flex-wrap: wrap;
+  .foliopress-scope .studio,
+  .foliopress-scope .studio--empty {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .foliopress-scope .pages-panel,
@@ -4285,15 +4187,12 @@ body::-webkit-scrollbar,
   }
 
   .foliopress-scope .desk {
-    min-height: 420px;
+    min-height: 360px;
+    padding: 20px;
   }
 
-  .foliopress-scope .settings-body {
-    max-height: none;
-  }
-
-  .foliopress-scope .settings-foot {
-    position: static;
+  .foliopress-scope .tool-label {
+    display: none;
   }
 
   .foliopress-scope .stage-toolbar .toolbar-actions {
@@ -4302,170 +4201,447 @@ body::-webkit-scrollbar,
 
   .foliopress-scope .toolbar-actions .btn-tool,
   .foliopress-scope .toolbar-actions .icon-text-btn {
-    min-width: 42px;
-    min-height: 42px;
+    min-width: 40px;
+    min-height: 40px;
   }
 }
 
+/* 4. Phone Primary Breakpoint (iPhone / Android Portrait) */
 @media (max-width: 680px) {
+  /* Prevent iOS Safari auto-zoom when focusing inputs */
+  .unified-shell input[type="text"],
+  .unified-shell input[type="number"],
+  .unified-shell input[type="password"],
+  .unified-shell input[type="search"],
+  .unified-shell select,
+  .unified-shell textarea {
+    font-size: 16px;
+  }
+
   .unified-topbar-inner {
     width: calc(100% - 16px);
   }
 
-  .tool-switch-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    padding-inline: 8px;
+  .darkroom-scope .page-width,
+  .foliopress-scope .container {
+    width: calc(100% - 20px);
   }
 
-  .darkroom-scope .darkroom-shell,
+  .darkroom-scope .darkroom-shell {
+    padding-bottom: calc(96px + var(--safe-bottom));
+  }
+
   .foliopress-scope .workspace {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    padding-bottom: calc(32px + var(--safe-bottom));
   }
 
-  .darkroom-scope .hero,
-  .foliopress-scope .workspace {
-    padding-top: 24px;
+  .darkroom-scope .hero {
+    padding: 22px 0 24px;
   }
 
-  .darkroom-scope .hero-copy h1,
-  .foliopress-scope .intro h1 {
-    text-wrap: balance;
+  .foliopress-scope .intro {
+    margin-bottom: 24px;
   }
 
-  .darkroom-scope .empty-workspace,
-  .darkroom-scope .workspace {
-    padding-bottom: 12px;
+  .foliopress-scope .workspace--empty .intro {
+    margin-bottom: 24px;
+    padding: 0;
   }
 
+  .foliopress-scope .intro-compact-row {
+    align-items: flex-start;
+  }
+
+  .foliopress-scope .intro-compact-actions {
+    width: 100%;
+  }
+
+  .foliopress-scope .intro-compact-actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  /* Dropzones */
   .darkroom-scope .dropzone,
-  .foliopress-scope .dropzone {
-    min-height: 330px;
+  .foliopress-scope .dropzone,
+  .darkroom-scope .empty-workspace .dropzone,
+  .foliopress-scope .studio--empty .dropzone {
+    min-height: 320px;
+    padding: 32px 18px;
+  }
+
+  .darkroom-scope .dz-stack,
+  .foliopress-scope .dz-stack {
+    width: 70px;
+    height: 74px;
+    margin-bottom: 18px;
   }
 
   .darkroom-scope .dropzone p,
   .foliopress-scope .dropzone p {
-    max-width: 320px;
+    max-width: 310px;
+    margin-bottom: 20px;
   }
 
-  .darkroom-scope .dz-format-tag,
-  .foliopress-scope .dz-format-tag {
-    min-width: 44px;
+  .darkroom-scope .dropzone .btn,
+  .foliopress-scope .dropzone .btn {
+    min-height: 42px;
+    padding-inline: 22px;
+  }
+
+  /* Darkroom Workspace */
+  .darkroom-scope .workspace {
+    gap: 14px;
+  }
+
+  .darkroom-scope .filmstrip-card {
+    padding: 12px;
   }
 
   .darkroom-scope .filmstrip-head {
     flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
   .darkroom-scope .filmstrip-summary {
     width: 100%;
+    gap: 6px;
   }
 
   .darkroom-scope .toolbar-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .darkroom-scope .toolbar-actions .btn {
     width: 100%;
+    min-height: 42px;
+    padding: 0 10px;
   }
 
   .darkroom-scope .toolbar-actions .btn:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
-  .darkroom-scope .compare-wrap {
-    height: min(52vh, 430px);
-    min-height: 280px;
-  }
-
-  .darkroom-scope .preview-footer {
+  .darkroom-scope .card-topline {
+    padding: 12px 14px;
     gap: 8px;
   }
 
-  .darkroom-scope .preview-footer > span,
+  .darkroom-scope .compare-wrap {
+    min-height: 270px;
+    height: min(48dvh, 400px);
+    padding: 14px;
+  }
+
+  .darkroom-scope .preview-tag {
+    bottom: 10px;
+    padding: 3px 8px;
+    font-size: 0.68rem;
+  }
+
+  .darkroom-scope .preview-tag.before {
+    left: 10px;
+  }
+
+  .darkroom-scope .preview-tag.after {
+    right: 10px;
+  }
+
+  .darkroom-scope .preview-footer {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
   .darkroom-scope .peek-btn,
   .darkroom-scope .output-dimensions {
-    min-height: 40px;
+    min-height: 38px;
   }
 
-  .darkroom-scope .controls-card,
-  .foliopress-scope .settings,
-  .foliopress-scope .panel,
-  .foliopress-scope .stage {
-    width: 100%;
+  .darkroom-scope .integrated-metrics {
+    padding: 12px 14px 16px;
   }
 
-  .darkroom-scope .studio-tabs {
-    overflow-x: auto;
+  .darkroom-scope .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .darkroom-scope .metric-box {
+    padding: 10px 12px;
+  }
+
+  /* Darkroom Controls Touch Targets */
+  .darkroom-scope .controls-header {
+    padding: 10px 14px;
+  }
+
+  .darkroom-scope .icon-text-btn {
+    min-height: 38px;
   }
 
   .darkroom-scope .studio-tab {
+    min-height: 46px;
+    font-size: 0.82rem;
+  }
+
+  .darkroom-scope .controls-body {
+    padding: 14px;
+    gap: 18px;
+  }
+
+  .darkroom-scope .segmented button {
+    min-height: 38px;
+  }
+
+  .darkroom-scope .target-size {
+    height: 44px;
+  }
+
+  .darkroom-scope .quick-edit-grid button {
+    min-height: 52px;
+    padding: 8px 4px;
+  }
+
+  .darkroom-scope .crop-actions button {
+    height: 42px;
+  }
+
+  .darkroom-scope .resize-grid input,
+  .darkroom-scope .lock-btn {
+    height: 44px;
+  }
+
+  .darkroom-scope .lock-btn {
+    width: 44px;
+  }
+
+  .darkroom-scope .export-naming-row {
+    height: 44px;
+  }
+
+  .darkroom-scope .quick-export-split .btn,
+  .darkroom-scope .controls-footer .btn {
     min-height: 44px;
   }
 
-  .foliopress-scope .intro {
-    padding: 8px 0 20px;
+  .darkroom-scope .mobile-action-dock {
+    display: flex;
   }
 
+  .darkroom-scope .mobile-dock-buttons .btn {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+
+  .darkroom-scope .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: calc(82px + var(--safe-bottom));
+    align-items: center;
+  }
+
+  /* FolioPress Phone Layout */
   .foliopress-scope .studio,
   .foliopress-scope .studio--empty {
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .foliopress-scope .bulk-btn {
+    height: 38px;
+  }
+
+  .foliopress-scope .page-select {
+    min-height: 58px;
   }
 
   .foliopress-scope .stage-toolbar {
     padding: 10px 12px;
+    gap: 8px;
   }
 
   .foliopress-scope .stage-subbar {
-    padding: 8px 12px;
+    padding: 10px 12px;
+    gap: 10px;
   }
 
+  /* Smooth single-row horizontal swipe for filter pills on phone */
   .foliopress-scope .filter-pills {
     width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
   }
 
   .foliopress-scope .filter-pill {
-    flex: 1 1 auto;
-    min-height: 40px;
+    height: 36px;
+    padding: 0 14px;
+    scroll-snap-align: start;
+  }
+
+  .foliopress-scope .filter-apply-all {
+    height: 36px;
+    padding: 0 12px;
   }
 
   .foliopress-scope .zoom-controls {
     width: 100%;
-    justify-content: flex-end;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .foliopress-scope .zoom-controls .btn-tool {
+    min-width: 38px;
+    min-height: 38px;
   }
 
   .foliopress-scope .desk {
-    min-height: 360px;
-    padding: 16px;
+    min-height: 320px;
+    padding: 16px 12px;
   }
 
-  .foliopress-scope .bulk-btn,
-  .foliopress-scope .page-row,
-  .foliopress-scope .chip,
+  .foliopress-scope .gauge {
+    padding: 14px;
+  }
+
+  .foliopress-scope .group {
+    padding: 14px;
+  }
+
+  .foliopress-scope .chip {
+    min-height: 40px;
+  }
+
+  .foliopress-scope .input-row {
+    height: 44px;
+  }
+
+  .foliopress-scope .seg {
+    height: 38px;
+  }
+
   .foliopress-scope .toggle-row {
     min-height: 44px;
   }
 
   .foliopress-scope .settings-foot {
-    padding: 12px;
+    padding: 14px;
   }
 
   .foliopress-scope .settings-foot .btn-export {
-    min-height: 48px;
+    height: 48px;
+    font-size: 0.92rem;
   }
 
-  .darkroom-scope .mobile-action-dock {
-    left: 8px;
-    right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
+  .foliopress-scope .footer-callout-wrap {
+    padding-bottom: calc(28px + var(--safe-bottom));
+  }
+
+  .foliopress-scope .project-callout {
+    padding: 14px;
+  }
+
+  .foliopress-scope .project-callout-link {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+  }
+
+  /* Native Bottom-Sheet Modals on Phone */
+  .darkroom-scope .merge-backdrop,
+  .foliopress-scope .crop-backdrop,
+  .foliopress-scope .modal-backdrop {
+    align-items: end;
+    justify-items: stretch;
+    padding: 0;
+  }
+
+  .darkroom-scope .merge-modal,
+  .foliopress-scope .crop-modal,
+  .foliopress-scope .mini-modal {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: studioSheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .darkroom-scope .merge-header,
+  .foliopress-scope .crop-head,
+  .foliopress-scope .mini-modal-head {
+    padding: 14px 16px;
+  }
+
+  .darkroom-scope .merge-preview-pane {
+    padding: 14px 16px;
+  }
+
+  .darkroom-scope .merge-stage {
+    min-height: 220px;
+    padding: 14px;
+  }
+
+  .darkroom-scope .merge-preview-img {
+    max-height: 260px;
+  }
+
+  .darkroom-scope .merge-controls-pane {
+    padding: 14px 16px calc(16px + var(--safe-bottom));
+  }
+
+  .darkroom-scope .merge-actions-footer .btn {
+    min-height: 44px;
+  }
+
+  .foliopress-scope .crop-controls {
+    padding: 10px 14px;
+  }
+
+  .foliopress-scope .crop-canvas-stage {
+    padding: 14px;
+    max-height: 48dvh;
+  }
+
+  .foliopress-scope .crop-img {
+    max-height: calc(48dvh - 28px);
+  }
+
+  .foliopress-scope .crop-foot {
+    padding: 12px 16px calc(14px + var(--safe-bottom));
+  }
+
+  .foliopress-scope .crop-foot-actions {
+    width: 100%;
+  }
+
+  .foliopress-scope .crop-foot-actions .btn {
+    flex: 1;
+    min-height: 42px;
+  }
+
+  .foliopress-scope .mini-modal-foot {
+    padding: 12px 16px calc(14px + var(--safe-bottom));
+  }
+
+  .foliopress-scope .mini-modal-foot .btn {
+    flex: 1;
+    min-height: 42px;
   }
 }
 
+/* 5. Compact Phones (560px and below) */
 @media (max-width: 560px) {
   :root,
   .unified-shell {
-    --topbar-h: 56px;
+    --topbar-h: 54px;
   }
 
   .tool-switcher {
@@ -4473,81 +4649,69 @@ body::-webkit-scrollbar,
   }
 
   .tool-switch-btn {
-    min-height: 38px;
-    font-size: 0.72rem;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 0.74rem;
+    gap: 5px;
   }
 
   .tool-switch-btn svg {
     width: 14px;
     height: 14px;
+    flex-shrink: 0;
   }
 
   .darkroom-scope .hero-copy h1,
   .foliopress-scope .intro h1 {
-    font-size: clamp(1.72rem, 8.5vw, 2.35rem);
+    font-size: clamp(1.68rem, 8vw, 2.25rem);
   }
 
   .darkroom-scope .hero-copy p,
   .foliopress-scope .intro p {
+    font-size: 0.88rem;
     line-height: 1.5;
   }
 
   .darkroom-scope .dropzone,
-  .foliopress-scope .dropzone {
-    min-height: 300px;
-    padding: 28px 14px;
+  .foliopress-scope .dropzone,
+  .darkroom-scope .empty-workspace .dropzone,
+  .foliopress-scope .studio--empty .dropzone {
+    min-height: 290px;
+    padding: 26px 14px;
   }
 
   .darkroom-scope .dz-stack,
   .foliopress-scope .dz-stack {
-    width: 64px;
-    height: 68px;
+    width: 62px;
+    height: 66px;
   }
 
   .darkroom-scope .dropzone h2,
   .foliopress-scope .dropzone h2 {
-    font-size: 1.22rem;
-  }
-
-  .darkroom-scope .dropzone p,
-  .foliopress-scope .dropzone p {
-    margin-bottom: 18px;
+    font-size: 1.2rem;
   }
 
   .darkroom-scope .compare-wrap {
-    height: 42vh;
+    height: 42dvh;
     min-height: 240px;
-    padding: 8px;
+    padding: 10px;
   }
 
   .darkroom-scope .preview-actions {
     gap: 4px;
   }
 
-  .darkroom-scope .metrics-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .darkroom-scope .control-row,
-  .darkroom-scope .field-row,
+  .darkroom-scope .control-title-row,
   .foliopress-scope .field-row {
     flex-wrap: wrap;
   }
 
-  .foliopress-scope .stage-title {
-    max-width: 100%;
-  }
-
   .foliopress-scope .desk {
-    min-height: 320px;
-  }
-
-  .foliopress-scope .group {
-    padding: 14px 12px;
+    min-height: 290px;
   }
 
   .foliopress-scope .chips {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -4555,11 +4719,16 @@ body::-webkit-scrollbar,
     width: 100%;
   }
 
-  .foliopress-scope .seg-option {
-    min-height: 42px;
+  .foliopress-scope .gauge-stat-card {
+    padding: 8px 9px;
+  }
+
+  .foliopress-scope .gauge-stat-card dd {
+    font-size: 0.86rem;
   }
 }
 
+/* 6. Ultra-Small Phones (320px–390px: iPhone SE / Mini / Compact Android) */
 @media (max-width: 390px) {
   .unified-topbar-inner,
   .darkroom-scope .page-width,
@@ -4578,18 +4747,35 @@ body::-webkit-scrollbar,
 
   .darkroom-scope .toolbar-actions .btn {
     padding-inline: 8px;
+    font-size: 0.78rem;
   }
 
   .darkroom-scope .file-title {
-    max-width: 180px;
+    max-width: 160px;
+    font-size: 0.84rem;
   }
 
   .darkroom-scope .preview-tag {
-    max-width: 46%;
+    max-width: 45%;
+  }
+
+  .darkroom-scope .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .darkroom-scope .mobile-action-dock {
+    left: 8px;
+    right: 8px;
+    padding: 8px 10px;
   }
 
   .darkroom-scope .mobile-dock-meta {
-    max-width: 90px;
+    max-width: 96px;
+  }
+
+  .darkroom-scope .mobile-dock-buttons .btn {
+    padding: 0 10px;
+    font-size: 0.78rem;
   }
 
   .foliopress-scope .stage-subbar,
@@ -4604,76 +4790,26 @@ body::-webkit-scrollbar,
   .foliopress-scope .toolbar-sep {
     display: none;
   }
-}
 
-/* Keep both tools' upload landing pages aligned; editor layouts stay untouched. */
-.darkroom-scope .hero {
-  padding: 40px 0 32px;
-}
-
-.darkroom-scope .empty-workspace {
-  padding-top: 0;
-}
-
-.foliopress-scope .workspace--empty {
-  padding-top: 40px;
-}
-
-.darkroom-scope .empty-workspace .dropzone,
-.foliopress-scope .studio--empty .dropzone {
-  width: 100%;
-  max-width: 784px;
-  min-height: 448px;
-  padding: 48px 32px;
-}
-
-.darkroom-scope .dropzone h2,
-.foliopress-scope .dropzone h2 {
-  font-family: var(--font-serif);
-  font-size: 1.48rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.darkroom-scope .dropzone p,
-.foliopress-scope .dropzone p {
-  max-width: 390px;
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 820px) {
-  .darkroom-scope .hero {
-    padding-top: 24px;
-  }
-
-  .foliopress-scope .workspace--empty {
-    padding-top: 24px;
+  .foliopress-scope .gauge-stats {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 680px) {
-  .darkroom-scope .hero {
-    padding-bottom: 32px;
+/* ==========================================================================
+   Reduced Motion Fallback
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .foliopress-scope .workspace--empty .intro {
-    margin-bottom: 32px;
-    padding: 0;
-  }
-
-  .darkroom-scope .empty-workspace .dropzone,
-  .foliopress-scope .studio--empty .dropzone {
-    min-height: 330px;
-    padding: 36px 20px;
-  }
-}
-
-@media (max-width: 560px) {
-  .darkroom-scope .empty-workspace .dropzone,
-  .foliopress-scope .studio--empty .dropzone {
-    min-height: 300px;
-    padding: 28px 14px;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -4202,3 +4202,478 @@ body::-webkit-scrollbar,
     margin-bottom: 20px;
   }
 }
+
+/* ==========================================================================
+   Phone-First Layout (320px to 680px)
+   Keeps actions touch-friendly and prevents panels from overflowing.
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  :root,
+  .unified-shell {
+    --topbar-h: 60px;
+  }
+
+  body {
+    min-width: 320px;
+  }
+
+  .unified-topbar-inner,
+  .darkroom-scope .page-width,
+  .foliopress-scope .container {
+    width: calc(100% - 24px);
+  }
+
+  .tool-switcher {
+    width: min(100%, 420px);
+  }
+
+  .tool-switch-btn {
+    min-height: 40px;
+  }
+
+  .darkroom-scope .hero-copy h1,
+  .foliopress-scope .intro h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .darkroom-scope .hero-copy p,
+  .foliopress-scope .intro p {
+    font-size: 0.92rem;
+  }
+
+  .darkroom-scope .filmstrip-head,
+  .foliopress-scope .stage-toolbar,
+  .foliopress-scope .stage-subbar {
+    align-items: flex-start;
+  }
+
+  .darkroom-scope .toolbar-actions {
+    width: 100%;
+  }
+
+  .darkroom-scope .toolbar-actions .btn {
+    min-height: 42px;
+  }
+
+  .darkroom-scope .filmstrip {
+    grid-auto-columns: 82px;
+  }
+
+  .darkroom-scope .thumb,
+  .darkroom-scope .thumb-add {
+    width: 82px;
+  }
+
+  .darkroom-scope .compare-wrap {
+    width: 100%;
+  }
+
+  .darkroom-scope .preview-footer {
+    flex-wrap: wrap;
+  }
+
+  .foliopress-scope .pages-panel,
+  .foliopress-scope .settings {
+    position: static;
+    width: 100%;
+    max-height: none;
+  }
+
+  .foliopress-scope .page-list {
+    max-height: 236px;
+  }
+
+  .foliopress-scope .desk {
+    min-height: 420px;
+  }
+
+  .foliopress-scope .settings-body {
+    max-height: none;
+  }
+
+  .foliopress-scope .settings-foot {
+    position: static;
+  }
+
+  .foliopress-scope .stage-toolbar .toolbar-actions {
+    width: 100%;
+  }
+
+  .foliopress-scope .toolbar-actions .btn-tool,
+  .foliopress-scope .toolbar-actions .icon-text-btn {
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 680px) {
+  .unified-topbar-inner {
+    width: calc(100% - 16px);
+  }
+
+  .tool-switch-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
+  .darkroom-scope .darkroom-shell,
+  .foliopress-scope .workspace {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .darkroom-scope .hero,
+  .foliopress-scope .workspace {
+    padding-top: 24px;
+  }
+
+  .darkroom-scope .hero-copy h1,
+  .foliopress-scope .intro h1 {
+    text-wrap: balance;
+  }
+
+  .darkroom-scope .empty-workspace,
+  .darkroom-scope .workspace {
+    padding-bottom: 12px;
+  }
+
+  .darkroom-scope .dropzone,
+  .foliopress-scope .dropzone {
+    min-height: 330px;
+  }
+
+  .darkroom-scope .dropzone p,
+  .foliopress-scope .dropzone p {
+    max-width: 320px;
+  }
+
+  .darkroom-scope .dz-format-tag,
+  .foliopress-scope .dz-format-tag {
+    min-width: 44px;
+  }
+
+  .darkroom-scope .filmstrip-head {
+    flex-direction: column;
+  }
+
+  .darkroom-scope .filmstrip-summary {
+    width: 100%;
+  }
+
+  .darkroom-scope .toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .darkroom-scope .toolbar-actions .btn {
+    width: 100%;
+  }
+
+  .darkroom-scope .toolbar-actions .btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .darkroom-scope .compare-wrap {
+    height: min(52vh, 430px);
+    min-height: 280px;
+  }
+
+  .darkroom-scope .preview-footer {
+    gap: 8px;
+  }
+
+  .darkroom-scope .preview-footer > span,
+  .darkroom-scope .peek-btn,
+  .darkroom-scope .output-dimensions {
+    min-height: 40px;
+  }
+
+  .darkroom-scope .controls-card,
+  .foliopress-scope .settings,
+  .foliopress-scope .panel,
+  .foliopress-scope .stage {
+    width: 100%;
+  }
+
+  .darkroom-scope .studio-tabs {
+    overflow-x: auto;
+  }
+
+  .darkroom-scope .studio-tab {
+    min-height: 44px;
+  }
+
+  .foliopress-scope .intro {
+    padding: 8px 0 20px;
+  }
+
+  .foliopress-scope .studio,
+  .foliopress-scope .studio--empty {
+    gap: 12px;
+  }
+
+  .foliopress-scope .stage-toolbar {
+    padding: 10px 12px;
+  }
+
+  .foliopress-scope .stage-subbar {
+    padding: 8px 12px;
+  }
+
+  .foliopress-scope .filter-pills {
+    width: 100%;
+  }
+
+  .foliopress-scope .filter-pill {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  .foliopress-scope .zoom-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .foliopress-scope .desk {
+    min-height: 360px;
+    padding: 16px;
+  }
+
+  .foliopress-scope .bulk-btn,
+  .foliopress-scope .page-row,
+  .foliopress-scope .chip,
+  .foliopress-scope .toggle-row {
+    min-height: 44px;
+  }
+
+  .foliopress-scope .settings-foot {
+    padding: 12px;
+  }
+
+  .foliopress-scope .settings-foot .btn-export {
+    min-height: 48px;
+  }
+
+  .darkroom-scope .mobile-action-dock {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  :root,
+  .unified-shell {
+    --topbar-h: 56px;
+  }
+
+  .tool-switcher {
+    width: 100%;
+  }
+
+  .tool-switch-btn {
+    min-height: 38px;
+    font-size: 0.72rem;
+  }
+
+  .tool-switch-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .darkroom-scope .hero-copy h1,
+  .foliopress-scope .intro h1 {
+    font-size: clamp(1.72rem, 8.5vw, 2.35rem);
+  }
+
+  .darkroom-scope .hero-copy p,
+  .foliopress-scope .intro p {
+    line-height: 1.5;
+  }
+
+  .darkroom-scope .dropzone,
+  .foliopress-scope .dropzone {
+    min-height: 300px;
+    padding: 28px 14px;
+  }
+
+  .darkroom-scope .dz-stack,
+  .foliopress-scope .dz-stack {
+    width: 64px;
+    height: 68px;
+  }
+
+  .darkroom-scope .dropzone h2,
+  .foliopress-scope .dropzone h2 {
+    font-size: 1.22rem;
+  }
+
+  .darkroom-scope .dropzone p,
+  .foliopress-scope .dropzone p {
+    margin-bottom: 18px;
+  }
+
+  .darkroom-scope .compare-wrap {
+    height: 42vh;
+    min-height: 240px;
+    padding: 8px;
+  }
+
+  .darkroom-scope .preview-actions {
+    gap: 4px;
+  }
+
+  .darkroom-scope .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .darkroom-scope .control-row,
+  .darkroom-scope .field-row,
+  .foliopress-scope .field-row {
+    flex-wrap: wrap;
+  }
+
+  .foliopress-scope .stage-title {
+    max-width: 100%;
+  }
+
+  .foliopress-scope .desk {
+    min-height: 320px;
+  }
+
+  .foliopress-scope .group {
+    padding: 14px 12px;
+  }
+
+  .foliopress-scope .chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foliopress-scope .segmented {
+    width: 100%;
+  }
+
+  .foliopress-scope .seg-option {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 390px) {
+  .unified-topbar-inner,
+  .darkroom-scope .page-width,
+  .foliopress-scope .container {
+    width: calc(100% - 16px);
+  }
+
+  .tool-switch-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .darkroom-scope .toolbar-actions {
+    gap: 6px;
+  }
+
+  .darkroom-scope .toolbar-actions .btn {
+    padding-inline: 8px;
+  }
+
+  .darkroom-scope .file-title {
+    max-width: 180px;
+  }
+
+  .darkroom-scope .preview-tag {
+    max-width: 46%;
+  }
+
+  .darkroom-scope .mobile-dock-meta {
+    max-width: 90px;
+  }
+
+  .foliopress-scope .stage-subbar,
+  .foliopress-scope .toolbar-actions {
+    gap: 6px;
+  }
+
+  .foliopress-scope .toolbar-actions {
+    justify-content: space-between;
+  }
+
+  .foliopress-scope .toolbar-sep {
+    display: none;
+  }
+}
+
+/* Keep both tools' upload landing pages aligned; editor layouts stay untouched. */
+.darkroom-scope .hero {
+  padding: 40px 0 32px;
+}
+
+.darkroom-scope .empty-workspace {
+  padding-top: 0;
+}
+
+.foliopress-scope .workspace--empty {
+  padding-top: 40px;
+}
+
+.darkroom-scope .empty-workspace .dropzone,
+.foliopress-scope .studio--empty .dropzone {
+  width: 100%;
+  max-width: 784px;
+  min-height: 448px;
+  padding: 48px 32px;
+}
+
+.darkroom-scope .dropzone h2,
+.foliopress-scope .dropzone h2 {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.darkroom-scope .dropzone p,
+.foliopress-scope .dropzone p {
+  max-width: 390px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .darkroom-scope .hero {
+    padding-top: 24px;
+  }
+
+  .foliopress-scope .workspace--empty {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .darkroom-scope .hero {
+    padding-bottom: 32px;
+  }
+
+  .foliopress-scope .workspace--empty .intro {
+    margin-bottom: 32px;
+    padding: 0;
+  }
+
+  .darkroom-scope .empty-workspace .dropzone,
+  .foliopress-scope .studio--empty .dropzone {
+    min-height: 330px;
+    padding: 36px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .darkroom-scope .empty-workspace .dropzone,
+  .foliopress-scope .studio--empty .dropzone {
+    min-height: 300px;
+    padding: 28px 14px;
+  }
+}

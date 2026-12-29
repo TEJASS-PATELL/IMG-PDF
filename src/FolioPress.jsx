@@ -2126,7 +2126,7 @@ export default function FolioPress({ isActive = true, onCountChange, onSwitchToI
   return (
     <div className="app" data-theme="light">
       <main
-        className="workspace"
+        className={cx('workspace', !hasImages && 'workspace--empty')}
         onDragOver={onStageDragOver}
         onDragLeave={onStageDragLeave}
         onDrop={onStageDrop}
